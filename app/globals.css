@@ -1,0 +1,749 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — taken 1:1 from the FixIT Consul-Tech design canvas.
+   Tailwind's default palette/type/radius/shadow scales are cleared so every
+   utility in the codebase maps to a value that exists in the design.
+   ========================================================================== */
+
+@theme {
+  /* 900px: the design's "narrow" layout switch (bento, steps, tiers, FAQ). */
+  --breakpoint-split: 56.25rem;
+  /* 1120px: hero copy and dashboard fit side by side. */
+  --breakpoint-hero: 70rem;
+
+  --container-site: 77.5rem; /* 1240px content width */
+  --container-wide: 80rem; /* 1280px hero/header width */
+  --container-prose: 43.75rem; /* 700px article width */
+
+  /* ---------- Colour ---------- */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* FixIT brand — homepage, header, footer, CTA band */
+  --color-navy: #0d2138;
+  --color-navy-800: #0f2844;
+  --color-navy-700: #13304f;
+  --color-navy-600: #164779;
+  --color-navy-500: #174a80;
+  --color-brand: #2174ba;
+  --color-brand-500: #1f64a6;
+  --color-brand-700: #1b5f99;
+  --color-brand-800: #164e80;
+  --color-logo-red: #aa0000;
+  --color-logo-blue: #1768a9;
+
+  --color-sky-50: #eaf3fa;
+  --color-sky-100: #d6e7f5;
+  --color-sky-200: #c3dcf0;
+  --color-sky-250: #b8d4ec;
+  --color-sky-300: #a9cdea;
+  --color-sky-400: #8fc1ea;
+  --color-sky-500: #7fb3de;
+  --color-sky-600: #6fa9d8;
+
+  --color-fog: #c9d4e0;
+  --color-fog-100: #e4ecf4;
+
+  --color-gray-50: #f4f6f8;
+  --color-gray-100: #f2f4f7;
+  --color-gray-200: #e4e7ec;
+  --color-gray-300: #d0d5dd;
+  --color-gray-400: #98a2b3;
+  --color-gray-500: #667085;
+  --color-gray-600: #475467;
+  --color-gray-700: #344054;
+  --color-gray-900: #101828;
+
+  --color-mint: #5fd3ae;
+  --color-pos: #159875;
+  --color-pos-700: #117a5f;
+  --color-pos-50: #e7f6f1;
+  --color-warn: #e3a008;
+  --color-warn-700: #93600a;
+  --color-warn-50: #fef6e7;
+  --color-star: #f59e0b;
+  --color-star-300: #f7b84b;
+
+  /* Inner-page templates + consultation form (slate / indigo) */
+  --color-ink: #0b1220;
+  --color-ink-800: #0f1b2d;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+
+  --color-indigo-25: #f5f7ff;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-950: #1e1b4b;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-amber-50: #fffbeb;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+
+  --color-photo: #dce6f0;
+
+  /* ---------- Typography ---------- */
+  --font-*: initial;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-9: 0.5625rem;
+  --text-10: 0.625rem;
+  --text-11: 0.6875rem;
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-17: 1.0625rem;
+  --text-18: 1.125rem;
+  --text-19: 1.1875rem;
+  --text-20: 1.25rem;
+  --text-21: 1.3125rem;
+  --text-22: 1.375rem;
+  --text-24: 1.5rem;
+  --text-26: 1.625rem;
+  --text-30: 1.875rem;
+  --text-32: 2rem;
+  --text-36: 2.25rem;
+  --text-38: 2.375rem;
+  --text-44: 2.75rem;
+  --text-48: 3rem;
+
+  /* Fluid display sizes (min · preferred · max, exactly as designed) */
+  --text-hero: clamp(2.5rem, 5.4vw, 4.75rem); /* 40–76 */
+  --text-problem: clamp(2.125rem, 4.6vw, 3.75rem); /* 34–60 */
+  --text-section: clamp(2rem, 4vw, 3.25rem); /* 32–52 */
+  --text-cta: clamp(2.25rem, 5vw, 4rem); /* 36–64 */
+  --text-stats: clamp(1.75rem, 3.2vw, 2.625rem); /* 28–42 */
+  --text-stat: clamp(2.125rem, 3.6vw, 3rem); /* 34–48 */
+  --text-feature: clamp(1.625rem, 2.6vw, 2.125rem); /* 26–34 */
+  --text-panel: clamp(1.5rem, 2.4vw, 2rem); /* 24–32 */
+  --text-case: clamp(1.5rem, 2.6vw, 2rem); /* 24–32 */
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.1875rem); /* 17–19 */
+  --text-lead-lg: clamp(1.0625rem, 1.4vw, 1.25rem); /* 17–20 */
+  --text-cta-sub: clamp(1.0625rem, 1.5vw, 1.25rem); /* 17–20 */
+  --text-page: clamp(2.375rem, 5vw, 4rem); /* 38–64 */
+  --text-page-about: clamp(2.375rem, 5.2vw, 4.25rem); /* 38–68 */
+  --text-page-sm: clamp(2.375rem, 5vw, 3.75rem); /* 38–60 */
+  --text-page-local: clamp(2.25rem, 4.8vw, 3.75rem); /* 36–60 */
+  --text-article: clamp(2.25rem, 5vw, 3.5rem); /* 36–56 */
+  --text-article-lead: clamp(1.125rem, 1.6vw, 1.3125rem); /* 18–21 */
+  --text-h2: clamp(1.875rem, 3.8vw, 2.875rem); /* 30–46 */
+  --text-h2-sm: clamp(1.875rem, 3.6vw, 2.625rem); /* 30–42 */
+  --text-h2-local: clamp(1.75rem, 3.6vw, 2.625rem); /* 28–42 */
+  --text-h2-blog: clamp(1.625rem, 3vw, 2.25rem); /* 26–36 */
+  --text-h2-card: clamp(1.75rem, 3.2vw, 2.5rem); /* 28–40 */
+  --text-h2-case: clamp(1.625rem, 3vw, 2.25rem); /* 26–36 */
+  --text-h2-news: clamp(1.5rem, 2.6vw, 2rem); /* 24–32 */
+  --text-quote: clamp(1.375rem, 2.6vw, 2rem); /* 22–32 */
+  --text-stat-xl: clamp(2.5rem, 4.6vw, 3.75rem); /* 40–60 */
+
+  --tracking-*: initial;
+  --tracking-hero: -0.035em;
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.025em;
+  --tracking-snug: -0.02em;
+  --tracking-heading: -0.015em;
+  --tracking-subtle: -0.01em;
+  --tracking-normal: 0em;
+  --tracking-stars: 0.0625rem;
+  --tracking-stars-lg: 0.125rem;
+  --tracking-badge: 0.04em;
+  --tracking-wide: 0.08em;
+  --tracking-label: 0.1em;
+  --tracking-caps: 0.12em;
+  --tracking-eyebrow: 0.14em;
+
+  --leading-*: initial;
+  --leading-none: 1;
+  --leading-102: 1.02;
+  --leading-104: 1.04;
+  --leading-105: 1.05;
+  --leading-106: 1.06;
+  --leading-108: 1.08;
+  --leading-110: 1.1;
+  --leading-115: 1.15;
+  --leading-120: 1.2;
+  --leading-125: 1.25;
+  --leading-130: 1.3;
+  --leading-135: 1.35;
+  --leading-140: 1.4;
+  --leading-145: 1.45;
+  --leading-150: 1.5;
+  --leading-155: 1.55;
+  --leading-160: 1.6;
+  --leading-165: 1.65;
+  --leading-175: 1.75;
+
+  /* ---------- Radius ---------- */
+  --radius-*: initial;
+  --radius-2: 2px;
+  --radius-3: 3px;
+  --radius-4: 4px;
+  --radius-5: 5px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-9: 9px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-12: 12px;
+  --radius-13: 13px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-18: 18px;
+  --radius-20: 20px;
+  --radius-22: 22px;
+  --radius-24: 24px;
+  --radius-26: 26px;
+  --radius-28: 28px;
+  --radius-30: 30px;
+  --radius-32: 32px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-*: initial;
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-tab: 0 1px 2px rgb(15 23 42 / 0.12);
+  --shadow-photo-chip: 0 2px 8px rgb(13 33 56 / 0.12);
+  --shadow-card: 0 20px 40px -28px rgb(13 33 56 / 0.35);
+  --shadow-chip: 0 12px 24px -12px rgb(13 33 56 / 0.4);
+  --shadow-node: 0 16px 32px -18px rgb(13 33 56 / 0.4);
+  --shadow-overlay: 0 16px 32px -16px rgb(13 33 56 / 0.4);
+  --shadow-chart: 0 20px 40px -18px rgb(13 33 56 / 0.45);
+  --shadow-pop: 0 24px 48px -24px rgb(13 33 56 / 0.45);
+  --shadow-pop-lg: 0 24px 48px -20px rgb(13 33 56 / 0.45);
+  --shadow-chat: 0 28px 56px -24px rgb(13 33 56 / 0.45);
+  --shadow-navy-card: 0 24px 48px -28px rgb(13 33 56 / 0.6);
+  --shadow-stats: 0 40px 80px -48px rgb(13 33 56 / 0.7);
+  --shadow-featured: 0 40px 80px -36px rgb(13 33 56 / 0.7);
+  --shadow-float: 0 24px 48px -20px rgb(0 0 0 / 0.55);
+  --shadow-float-sm: 0 20px 40px -18px rgb(0 0 0 / 0.55);
+  --shadow-tag: 0 18px 36px -18px rgb(0 0 0 / 0.6);
+  --shadow-btn-light: 0 14px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-window: 0 0 0 8px rgb(255 255 255 / 0.06), 0 50px 100px -40px rgb(0 0 0 / 0.65);
+  --shadow-saas: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+  --shadow-modal: 0 40px 80px -24px rgb(0 0 0 / 0.5);
+  --shadow-video: 0 40px 80px -20px rgb(0 0 0 / 0.6);
+  --shadow-cta: 0 16px 32px -14px rgb(33 116 186 / 0.8);
+  --shadow-hero-cta: 0 0 0 1px rgb(143 193 234 / 0.35), 0 14px 32px -12px rgb(33 116 186 / 0.9);
+  --shadow-icon-glow: 0 8px 20px -8px rgb(33 116 186 / 0.8);
+  --shadow-inset-top: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-hub: 0 0 0 10px rgb(33 116 186 / 0.1), 0 24px 48px -20px rgb(13 33 56 / 0.6);
+  --shadow-packet: 0 0 0 4px rgb(33 116 186 / 0.15);
+  --shadow-panel: 0 30px 60px -32px rgb(15 23 42 / 0.28);
+  --shadow-panel-lg: 0 30px 60px -36px rgb(15 23 42 / 0.3);
+  --shadow-hover: 0 20px 40px -28px rgb(15 23 42 / 0.35);
+  --shadow-mini: 0 16px 32px -20px rgb(15 23 42 / 0.4);
+  --shadow-map: 0 24px 48px -28px rgb(15 23 42 / 0.4);
+  --shadow-mega: 0 24px 48px -24px rgb(15 23 42 / 0.22);
+  --shadow-sheet: 0 -12px 24px -16px rgb(15 23 42 / 0.18);
+  --shadow-recommended: 0 30px 60px -36px rgb(79 70 229 / 0.45);
+  --shadow-ring-sky: 0 0 0 2px var(--color-sky-50);
+  --shadow-ring-navy: 0 0 0 6px var(--color-navy);
+
+  /* ---------- Motion ---------- */
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-pulse-ring: pulse-ring 1.7s ease-out infinite;
+  --animate-hero-in: hero-in 0.7s var(--ease-out-soft) backwards;
+  --animate-draw: draw 1.3s ease-in-out backwards;
+  --animate-fade-in: fade-in 0.9s ease backwards;
+  --animate-ring-fill: ring-fill 1.4s var(--ease-out-soft) backwards;
+  --animate-orbit: orbit 90s linear infinite;
+  --animate-orbit-reverse: orbit-reverse 90s linear infinite;
+  --animate-packet: packet 2.8s ease-in-out infinite;
+  --animate-ping-soft: ping-soft 2.4s ease-out infinite;
+  --animate-tick: tick 0.35s ease both;
+  --animate-tick-text: tick-text 0.35s ease both;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(21 152 117 / 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 8px rgb(21 152 117 / 0);
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      translate: 0 16px;
+      scale: 0.97;
+    }
+  }
+  @keyframes float {
+    to {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes ring-fill {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes orbit-reverse {
+    to {
+      rotate: -360deg;
+    }
+  }
+  @keyframes packet {
+    0% {
+      left: var(--x);
+      top: var(--y);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    80% {
+      opacity: 1;
+    }
+    100% {
+      left: 50%;
+      top: 50%;
+      opacity: 0;
+    }
+  }
+  @keyframes ping-soft {
+    0% {
+      opacity: 0.9;
+      scale: 0.92;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.25;
+    }
+  }
+  @keyframes tick {
+    from {
+      background-color: var(--color-white);
+      border-color: var(--color-gray-300);
+    }
+    to {
+      background-color: var(--color-pos);
+      border-color: var(--color-pos);
+    }
+  }
+  @keyframes tick-text {
+    from {
+      color: var(--color-gray-500);
+    }
+    to {
+      color: var(--color-gray-700);
+    }
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-gray-900);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-sky-100);
+    color: var(--color-navy);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Layout utilities
+   ========================================================================== */
+
+@utility px-gutter {
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+@utility px-gutter-tight {
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+@utility py-section {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+@utility py-section-sm {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+/* Hover lift used on cards and buttons across the site. */
+@utility lift {
+  transition: translate 220ms var(--ease-out-soft);
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -4px;
+    }
+  }
+}
+
+/* Horizontal carousel on phones, plain grid from 768px. */
+@utility carousel-mobile {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  margin-inline: -1.25rem;
+  padding: 0 1.25rem 0.25rem;
+  scroll-padding-inline: 1.25rem;
+  & > * {
+    scroll-snap-align: start;
+  }
+  @media (width >= 48rem) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding: 0;
+  }
+}
+
+/* ==========================================================================
+   Decorative backgrounds (gradients exactly as designed)
+   ========================================================================== */
+
+@utility bg-hero-glow {
+  background:
+    radial-gradient(55% 60% at 78% 30%, rgb(33 116 186 / 0.5), rgb(33 116 186 / 0) 70%),
+    radial-gradient(35% 45% at 8% 100%, rgb(21 152 117 / 0.2), rgb(21 152 117 / 0) 70%);
+}
+@utility bg-hero-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 70% at 60% 30%, #000 0%, transparent 75%);
+}
+@utility bg-how-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 30% 0%, #000 0%, transparent 70%);
+}
+@utility bg-stats {
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-700) 60%, var(--color-brand-800) 100%);
+}
+@utility bg-stats-glow {
+  background:
+    radial-gradient(45% 70% at 100% 0%, rgb(143 193 234 / 0.35), rgb(143 193 234 / 0) 70%),
+    radial-gradient(40% 60% at 0% 100%, rgb(13 33 56 / 0.45), rgb(13 33 56 / 0) 70%);
+}
+@utility bg-stats-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%, #000 100%);
+}
+@utility bg-navy-card {
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgb(143 193 234 / 0.22) 0%, rgb(143 193 234 / 0) 60%),
+    linear-gradient(160deg, var(--color-brand-500) 0%, var(--color-navy-500) 42%, var(--color-navy) 100%);
+}
+@utility bg-navy-feature {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgb(143 193 234 / 0.24) 0%, rgb(143 193 234 / 0) 60%),
+    linear-gradient(160deg, var(--color-brand-500) 0%, var(--color-navy-500) 45%, var(--color-navy) 100%);
+}
+@utility bg-security {
+  background:
+    radial-gradient(70% 60% at 90% 0%, rgb(143 193 234 / 0.16) 0%, rgb(143 193 234 / 0) 60%),
+    linear-gradient(170deg, var(--color-navy) 0%, var(--color-navy-800) 55%, var(--color-navy-600) 100%);
+}
+@utility bg-glass {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0.025) 100%);
+}
+@utility bg-icon-brand {
+  background: linear-gradient(145deg, var(--color-brand), var(--color-brand-700));
+}
+@utility bg-pricing-glow {
+  background: radial-gradient(closest-side, rgb(33 116 186 / 0.09), rgb(33 116 186 / 0));
+}
+@utility bg-orbit-halo {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 55%, rgb(255 255 255 / 0) 100%);
+}
+@utility bg-cta-scrim {
+  background: linear-gradient(90deg, rgb(13 33 56 / 0.96) 0%, rgb(13 33 56 / 0.9) 45%, rgb(13 33 56 / 0.5) 100%);
+}
+@utility bg-card-scrim {
+  background: linear-gradient(180deg, rgb(13 33 56 / 0.05) 0%, rgb(13 33 56 / 0.55) 42%, rgb(13 33 56 / 0.96) 72%);
+}
+@utility bg-photo-scrim {
+  background: linear-gradient(180deg, rgb(13 33 56 / 0) 0%, rgb(13 33 56 / 0.55) 100%);
+}
+@utility bg-tag-bar {
+  background: linear-gradient(180deg, var(--color-sky-400), var(--color-brand));
+}
+@utility bg-saas-glow {
+  background: radial-gradient(closest-side, rgb(99 102 241 / 0.28), rgb(99 102 241 / 0));
+}
+@utility bg-avatar-cpa {
+  background: linear-gradient(160deg, #c4d7e9, #7c9fc0);
+}
+@utility bg-avatar-cfo {
+  background: linear-gradient(160deg, #d9cdbe, #8ea2b8);
+}
+@utility bg-avatar-tax {
+  background: linear-gradient(160deg, #cfe6df, #7eafa2);
+}
+@utility bg-avatar-client {
+  background: linear-gradient(160deg, #eef2f6, #c4d1de);
+}
+@utility bg-office-map {
+  background-color: var(--color-slate-100);
+  background-image:
+    linear-gradient(var(--color-slate-200) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-slate-200) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@utility bg-city-map {
+  background-color: #eef2f6;
+  background-image:
+    linear-gradient(var(--color-slate-200) 2px, transparent 2px),
+    linear-gradient(90deg, var(--color-slate-200) 2px, transparent 2px),
+    linear-gradient(var(--color-slate-100) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-slate-100) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+}
+@utility fade-edges-x {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+/* ==========================================================================
+   Photo-slot scenes: art-directed placeholders shown until real photography
+   is supplied. Each scene sets five layers consumed by <PhotoSlot>.
+   ========================================================================== */
+
+@layer components {
+  .scene-office {
+    --scene-bg: linear-gradient(160deg, #eef3f8 0%, #c4d7e9 46%, #7c9fc0 100%);
+    --scene-light: radial-gradient(55% 45% at 78% 16%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 110px, rgb(255 255 255 / 0.28) 110px 113px);
+    --scene-win-h: 58%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0), rgb(13 33 56 / 0.28));
+    --scene-floor-h: 34%;
+    --scene-figure: rgb(13 33 56 / 0.16);
+  }
+  .scene-meeting {
+    --scene-bg: linear-gradient(160deg, #f2eee8 0%, #d9cdbe 42%, #8ea2b8 100%);
+    --scene-light: radial-gradient(60% 50% at 20% 12%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 140px, rgb(255 255 255 / 0.3) 140px 143px);
+    --scene-win-h: 52%;
+    --scene-floor: linear-gradient(180deg, rgb(92 72 52 / 0), rgb(92 72 52 / 0.3));
+    --scene-floor-h: 30%;
+    --scene-figure: rgb(13 33 56 / 0.14);
+  }
+  .scene-desk {
+    --scene-bg: linear-gradient(170deg, #f4f6f8 0%, #d0ddea 50%, #6e8faf 100%);
+    --scene-light: radial-gradient(50% 40% at 70% 10%, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 70%);
+    --scene-win: linear-gradient(180deg, rgb(255 255 255 / 0.25), rgb(255 255 255 / 0));
+    --scene-win-h: 40%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0.05), rgb(13 33 56 / 0.32));
+    --scene-floor-h: 38%;
+    --scene-figure: rgb(13 33 56 / 0.15);
+  }
+  .scene-tech {
+    --scene-bg: linear-gradient(160deg, #22466f 0%, #13304f 50%, #0d2138 100%);
+    --scene-light: radial-gradient(45% 35% at 70% 40%, rgb(33 116 186 / 0.55), rgb(33 116 186 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(143 193 234 / 0) 0 90px, rgb(143 193 234 / 0.12) 90px 92px);
+    --scene-win-h: 60%;
+    --scene-floor: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / 0.3));
+    --scene-floor-h: 30%;
+    --scene-figure: rgb(0 0 0 / 0.25);
+  }
+  .scene-clinic {
+    --scene-bg: linear-gradient(160deg, #f2f8f6 0%, #cfe6df 48%, #7eafa2 100%);
+    --scene-light: radial-gradient(55% 45% at 75% 15%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 120px, rgb(255 255 255 / 0.3) 120px 123px);
+    --scene-win-h: 55%;
+    --scene-floor: linear-gradient(180deg, rgb(13 60 50 / 0), rgb(13 60 50 / 0.22));
+    --scene-floor-h: 30%;
+    --scene-figure: rgb(13 33 56 / 0.13);
+  }
+  .scene-property {
+    --scene-bg: linear-gradient(180deg, #dceaf6 0%, #bcd3e8 44%, #93a3b4 45%, #6a7b8c 100%);
+    --scene-light: radial-gradient(60% 40% at 80% 8%, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 46px, rgb(255 255 255 / 0.22) 46px 48px);
+    --scene-win-h: 100%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0), rgb(13 33 56 / 0.3));
+    --scene-floor-h: 28%;
+    --scene-figure: transparent;
+  }
+  .scene-health {
+    --scene-bg: linear-gradient(160deg, #f5f9fc 0%, #d5e5f1 48%, #8eb0c9 100%);
+    --scene-light: radial-gradient(55% 45% at 22% 14%, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 130px, rgb(255 255 255 / 0.3) 130px 133px);
+    --scene-win-h: 50%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0), rgb(13 33 56 / 0.2));
+    --scene-floor-h: 30%;
+    --scene-figure: rgb(13 33 56 / 0.13);
+  }
+  .scene-portrait {
+    --scene-bg: radial-gradient(circle at 50% 38%, #eef2f6 0%, #cdd7e1 58%, #a3b3c3 100%);
+    --scene-light: radial-gradient(40% 30% at 30% 20%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 70%);
+    --scene-win: none;
+    --scene-win-h: 0%;
+    --scene-floor: none;
+    --scene-floor-h: 0%;
+    --scene-figure: rgb(13 33 56 / 0.18);
+  }
+  .scene-architecture {
+    --scene-bg: linear-gradient(180deg, #2a5280 0%, #173659 55%, #0d2138 100%);
+    --scene-light: radial-gradient(50% 40% at 70% 0%, rgb(143 193 234 / 0.45), rgb(143 193 234 / 0) 70%);
+    --scene-win:
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 38px, rgb(255 255 255 / 0.12) 38px 40px),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0) 0 52px, rgb(255 255 255 / 0.08) 52px 54px);
+    --scene-win-h: 100%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0), rgb(13 33 56 / 0.6));
+    --scene-floor-h: 50%;
+    --scene-figure: transparent;
+  }
+  .scene-team {
+    --scene-bg: linear-gradient(160deg, #f0f3f7 0%, #cbd9e7 44%, #7e9dbb 100%);
+    --scene-light: radial-gradient(60% 45% at 50% 10%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%);
+    --scene-win: repeating-linear-gradient(90deg, rgb(255 255 255 / 0) 0 160px, rgb(255 255 255 / 0.3) 160px 163px);
+    --scene-win-h: 50%;
+    --scene-floor: linear-gradient(180deg, rgb(13 33 56 / 0), rgb(13 33 56 / 0.3));
+    --scene-floor-h: 36%;
+    --scene-figure: rgb(13 33 56 / 0.15);
+  }
+
+  .scene-layer-bg {
+    background: var(--scene-bg);
+  }
+  .scene-layer-light {
+    background: var(--scene-light);
+  }
+  .scene-layer-win {
+    height: var(--scene-win-h);
+    background: var(--scene-win);
+  }
+  .scene-layer-floor {
+    height: var(--scene-floor-h);
+    background: var(--scene-floor);
+  }
+  .scene-layer-figure {
+    background: var(--scene-figure);
+  }
+}
+
+/* ==========================================================================
+   Motion helpers
+   ========================================================================== */
+
+/* Floating hero cards: pop in, then drift. --k is the card index (1–3). */
+@utility float-card {
+  animation:
+    pop-in 650ms var(--ease-out-soft) calc(700ms + var(--k) * 220ms) backwards,
+    float calc(2600ms + var(--k) * 500ms) ease-in-out calc(1500ms + var(--k) * 250ms) infinite alternate;
+}
+
+/* Pause marquee/orbit while the pointer or keyboard focus is inside. */
+@utility pause-on-hover {
+  &:hover *,
+  &:focus-within * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* SVG strokes that draw in: give the path pathLength="1". */
+@utility draw-path {
+  stroke-dasharray: 1 1;
+}
