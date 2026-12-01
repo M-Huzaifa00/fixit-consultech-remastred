@@ -8,7 +8,7 @@ import { NewsletterForm } from "./NewsletterForm";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/8 bg-navy font-sans text-slate-300">
+    <footer className="defer-render border-t border-white/8 bg-navy font-sans text-slate-300">
       <div className="mx-auto box-border max-w-site px-gutter pt-[clamp(3.5rem,7vw,5.5rem)] pb-8">
         <div className="flex flex-wrap justify-between gap-10 border-b border-white/8 pb-12">
           <div className="flex max-w-105 flex-[1_1_320px] flex-col gap-4">

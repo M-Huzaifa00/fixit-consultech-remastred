@@ -26,26 +26,35 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+/** Sections after the first screen; each one is laid out and painted only as it nears the viewport. */
+const belowTheFold = [
+  StatsPanel,
+  ProblemSection,
+  ServicesBento,
+  HowItWorks,
+  ExpertsAccess,
+  WhoWeWorkWith,
+  IndustriesTabs,
+  Integrations,
+  Comparison,
+  Security,
+  Customers,
+  ExpertsTeam,
+  PricingPreview,
+  ResourcesPreview,
+  HomeFaq,
+];
+
 export default function HomePage() {
   return (
     <>
       <Hero />
       <LogoStrip />
-      <StatsPanel />
-      <ProblemSection />
-      <ServicesBento />
-      <HowItWorks />
-      <ExpertsAccess />
-      <WhoWeWorkWith />
-      <IndustriesTabs />
-      <Integrations />
-      <Comparison />
-      <Security />
-      <Customers />
-      <ExpertsTeam />
-      <PricingPreview />
-      <ResourcesPreview />
-      <HomeFaq />
+      {belowTheFold.map((Section, i) => (
+        <div key={i} className="defer-render">
+          <Section />
+        </div>
+      ))}
       <CtaBand />
     </>
   );

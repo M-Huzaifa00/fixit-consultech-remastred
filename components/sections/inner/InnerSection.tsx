@@ -20,7 +20,7 @@ export function InnerSection({ children, alt, spacing = "lg", id, labelledBy, cl
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn(alt && "border-y border-slate-200 bg-slate-50", className)}
+      className={cn("defer-render", alt && "border-y border-slate-200 bg-slate-50", className)}
     >
       <Container className={cn(spacing === "lg" ? "py-section" : "py-section-sm", containerClassName)}>{children}</Container>
     </section>

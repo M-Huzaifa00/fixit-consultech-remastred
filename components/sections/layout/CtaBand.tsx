@@ -17,7 +17,7 @@ export function CtaBand({
   sub = "Book a free 30-minute consultation with a FixIT finance expert.",
 }: CtaBandProps) {
   return (
-    <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-navy font-sans text-white">
+    <section aria-labelledby="cta-heading" className="defer-render relative overflow-hidden bg-navy font-sans text-white">
       <PhotoSlot
         fill
         scene="team"

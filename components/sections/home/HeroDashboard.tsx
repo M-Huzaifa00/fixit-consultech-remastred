@@ -1,22 +1,18 @@
 import { Check, ChartLine, FileText, LayoutGrid, Lock, MessageSquare } from "lucide-react";
-import type { CSSProperties } from "react";
 import { heroDashboard } from "@/data/home";
-import { CountUp } from "@/components/ui/CountUp";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { cn } from "@/lib/cn";
-import { CloseCounter } from "./CloseCounter";
 
-const TICK_START = 1800;
-const TICK_STEP = 600;
+const formatKpi = (value: number, format: "k" | "m") => (format === "k" ? `$${value.toFixed(1)}K` : `$${value.toFixed(2)}M`);
 
-/** Product mock-up in the hero: a live finance dashboard window. */
-export function HeroDashboard({ style }: { style?: CSSProperties }) {
+/**
+ * Product mock-up in the hero: a live finance dashboard window.
+ * Final values are server-rendered; HeroMotion counts them up and ticks the checklist.
+ */
+export function HeroDashboard() {
   const d = heroDashboard;
   return (
-    <div
-      className="animate-hero-in relative overflow-hidden rounded-20 bg-white text-gray-900 shadow-window md:-mb-18"
-      style={style}
-    >
+    <div data-hero-in className="relative overflow-hidden rounded-20 bg-white text-gray-900 shadow-window md:-mb-18">
       {/* Browser chrome */}
       <div className="flex items-center gap-3 border-b border-gray-200 bg-gray-50 px-3.5 py-2.5">
         <span aria-hidden="true" className="flex gap-1.5">
@@ -67,14 +63,9 @@ export function HeroDashboard({ style }: { style?: CSSProperties }) {
               >
                 <div className={cn("text-11", kpi.highlight ? "text-fog" : "text-gray-500")}>{kpi.label}</div>
                 <div className="font-display text-15 font-semibold tabular-nums md:text-20">
-                  <CountUp
-                    to={kpi.value}
-                    prefix="$"
-                    format={kpi.format === "k" ? "k1" : "m2"}
-                    trigger="mount"
-                    delay={0.58}
-                    duration={1.5}
-                  />
+                  <span data-count={kpi.value} data-format={kpi.format === "k" ? "k1" : "m2"} data-prefix="$">
+                    {formatKpi(kpi.value, kpi.format)}
+                  </span>
                 </div>
                 <div className={cn("text-11 font-semibold", kpi.highlight ? "text-mint" : "text-pos-700")}>{kpi.delta}</div>
               </div>
@@ -111,12 +102,13 @@ export function HeroDashboard({ style }: { style?: CSSProperties }) {
               <line x1="0" y1="75" x2="460" y2="75" className="stroke-gray-100" />
               <line x1="0" y1="113" x2="460" y2="113" className="stroke-gray-100" />
               <path
-                className="animate-fade-in [animation-delay:1300ms]"
+                data-fade
                 d="M0 118 C 40 112, 70 114, 105 104 S 170 92, 210 86 S 280 70, 315 60 S 390 40, 460 22 L 460 150 L 0 150 Z"
                 fill="url(#hero-area)"
               />
               <path
-                className="animate-fade-in stroke-gray-400 [animation-delay:1300ms]"
+                data-fade
+                className="stroke-gray-400"
                 d="M0 124 C 40 122, 70 120, 105 116 S 170 110, 210 108 S 280 100, 315 96 S 390 90, 460 84"
                 fill="none"
                 strokeWidth="2"
@@ -124,7 +116,8 @@ export function HeroDashboard({ style }: { style?: CSSProperties }) {
                 strokeLinecap="round"
               />
               <path
-                className="draw-path animate-draw stroke-brand [animation-delay:770ms]"
+                data-draw
+                className="draw-path stroke-brand"
                 pathLength={1}
                 d="M0 118 C 40 112, 70 114, 105 104 S 170 92, 210 86 S 280 70, 315 60 S 390 40, 460 22"
                 fill="none"
@@ -132,7 +125,8 @@ export function HeroDashboard({ style }: { style?: CSSProperties }) {
                 strokeLinecap="round"
               />
               <circle
-                className="animate-fade-in fill-white stroke-brand [animation-delay:1300ms]"
+                data-fade
+                className="fill-white stroke-brand"
                 cx="460"
                 cy="22"
                 r="5"
@@ -150,24 +144,23 @@ export function HeroDashboard({ style }: { style?: CSSProperties }) {
             <div className="rounded-14 border border-gray-200 px-3.5 py-3">
               <div className="mb-1.5 flex justify-between text-12">
                 <span className="font-semibold">Month-end close</span>
-                <CloseCounter total={d.close.length} start={TICK_START} step={TICK_STEP} />
+                <span data-close-count={d.close.length} className="tabular-nums text-gray-500">
+                  {`${d.close.length}/${d.close.length}`}
+                </span>
               </div>
               <ul className="m-0 list-none p-0">
-                {d.close.map((task, i) => {
-                  const delay = { animationDelay: `${TICK_START + i * TICK_STEP}ms` };
-                  return (
-                    <li key={task} className="animate-tick-text flex items-center gap-2 py-1 text-12 text-gray-700" style={delay}>
-                      <span
-                        aria-hidden="true"
-                        className="animate-tick box-border inline-flex size-4 items-center justify-center rounded-full border-2 border-pos bg-pos text-white"
-                        style={delay}
-                      >
-                        <Check size={9} strokeWidth={3.6} />
-                      </span>
-                      {task}
-                    </li>
-                  );
-                })}
+                {d.close.map((task) => (
+                  <li key={task} data-tick className="flex items-center gap-2 py-1 text-12 text-gray-700">
+                    <span
+                      data-tick-dot
+                      aria-hidden="true"
+                      className="box-border inline-flex size-4 items-center justify-center rounded-full border-2 border-pos bg-pos text-white"
+                    >
+                      <Check size={9} strokeWidth={3.6} />
+                    </span>
+                    {task}
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="hidden rounded-14 bg-sky-50 px-3.5 py-3 md:block">
