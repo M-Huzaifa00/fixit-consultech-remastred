@@ -50,7 +50,7 @@ export function HeroDashboard() {
               <div className="font-display text-18 font-semibold">{d.period}</div>
             </div>
             <span className="inline-flex items-center gap-1.75 rounded-full bg-pos-50 px-2.5 py-1.25 text-12 font-semibold text-pos-700">
-              <span aria-hidden="true" className="size-1.75 animate-pulse-ring rounded-full bg-pos" />
+              <span aria-hidden="true" className="pulse-dot size-1.75 rounded-full bg-pos" />
               {d.status}
             </span>
           </div>

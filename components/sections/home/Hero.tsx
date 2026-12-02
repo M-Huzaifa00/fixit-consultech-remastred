@@ -121,7 +121,7 @@ export function Hero() {
           {/* Floating: your FixIT team */}
           <div
             data-float="1"
-            className="absolute top-0 left-2 flex w-[calc(100%-1rem)] gap-3 rounded-16 bg-white p-3 text-gray-900 shadow-float md:w-75 hero:-left-9"
+            className="float-layer absolute top-0 left-2 flex w-[calc(100%-1rem)] gap-3 rounded-16 bg-white p-3 text-gray-900 shadow-float md:w-75 hero:-left-9"
           >
             <div className="relative size-11.5 flex-none">
               <LogoMark size={46} label="FixIT Consul-Tech" className="block" />
@@ -138,7 +138,7 @@ export function Hero() {
           {/* Floating: tax filed (tablet and up) */}
           <div
             data-float="2"
-            className="absolute top-[46%] -right-4.5 hidden items-center gap-2.5 rounded-14 bg-white py-2.5 pl-2.5 pr-3.5 text-gray-900 shadow-float-sm md:flex"
+            className="float-layer absolute top-[46%] -right-4.5 hidden items-center gap-2.5 rounded-14 bg-white py-2.5 pl-2.5 pr-3.5 text-gray-900 shadow-float-sm md:flex"
           >
             <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-10 bg-pos-50 text-pos-700">
               <Check size={16} strokeWidth={2.4} />
@@ -152,7 +152,7 @@ export function Hero() {
           {/* Floating: cash runway */}
           <div
             data-float="3"
-            className="absolute bottom-0 left-2 flex items-center gap-3 rounded-16 bg-white py-3 pl-3 pr-4 text-gray-900 shadow-float md:bottom-24 hero:-left-10"
+            className="float-layer absolute bottom-0 left-2 flex items-center gap-3 rounded-16 bg-white py-3 pl-3 pr-4 text-gray-900 shadow-float md:bottom-24 hero:-left-10"
           >
             <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="24" cy="24" r="19" fill="none" className="stroke-sky-50" strokeWidth="6" />

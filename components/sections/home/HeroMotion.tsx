@@ -65,9 +65,10 @@ export function HeroMotion({ children, className, ...rest }: HeroMotionProps) {
       const token = (name: string) => css.getPropertyValue(name).trim();
       const q = <T extends Element>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
 
-      // Staggered entrance.
+      // Staggered entrance. `transform` (rather than the `translate` property) is
+      // guaranteed to run on the GPU compositor in every browser.
       q<HTMLElement>("[data-hero-in]").forEach((el, i) => {
-        el.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], {
+        el.animate([{ opacity: 0, transform: "translate3d(0, 18px, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" }], {
           duration: 700,
           delay: 60 + i * 90,
           easing: EASE,
@@ -98,18 +99,20 @@ export function HeroMotion({ children, className, ...rest }: HeroMotionProps) {
         });
       });
 
-      // Floating cards pop in, then drift gently forever.
+      // Floating cards pop in, then drift gently forever. The pop-in always ends
+      // before the drift begins (e.g. card 3: 2010ms vs 2250ms), so both can use
+      // `transform` on the card's permanent GPU layer (see .float-layer).
       q<HTMLElement>("[data-float]").forEach((el) => {
         const k = Number(el.dataset.float) || 1;
         el.animate(
           [
-            { opacity: 0, translate: "0 16px", scale: "0.97" },
-            { opacity: 1, translate: "0 0", scale: "1" },
+            { opacity: 0, transform: "translate3d(0, 16px, 0) scale(0.97)" },
+            { opacity: 1, transform: "translate3d(0, 0, 0) scale(1)" },
           ],
           { duration: 650, delay: 700 + k * 220, easing: EASE, fill: "backwards" },
         );
         animations.push(
-          el.animate([{ translate: "0 0" }, { translate: "0 -8px" }], {
+          el.animate([{ transform: "translate3d(0, 0, 0)" }, { transform: "translate3d(0, -8px, 0)" }], {
             duration: 2600 + k * 500,
             delay: 1500 + k * 250,
             direction: "alternate",

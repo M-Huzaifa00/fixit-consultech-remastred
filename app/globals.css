@@ -266,11 +266,13 @@
   /* ---------- Motion ---------- */
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
 
+  /*
+   * Every looping animation uses only transform and opacity, so it runs on the
+   * GPU compositor and never forces the main thread to repaint each frame.
+   */
   --animate-marquee: marquee 42s linear infinite;
-  --animate-pulse-ring: pulse-ring 1.7s ease-out infinite;
   --animate-orbit: orbit 90s linear infinite;
   --animate-orbit-reverse: orbit-reverse 90s linear infinite;
-  --animate-packet: packet 2.8s ease-in-out infinite;
   --animate-ping-soft: ping-soft 2.4s ease-out infinite;
 
   @keyframes marquee {
@@ -278,50 +280,24 @@
       transform: translateX(-50%);
     }
   }
-  @keyframes pulse-ring {
-    0% {
-      box-shadow: 0 0 0 0 rgb(21 152 117 / 0.55);
-    }
-    100% {
-      box-shadow: 0 0 0 8px rgb(21 152 117 / 0);
-    }
-  }
   @keyframes orbit {
     to {
-      rotate: 360deg;
+      transform: rotate(360deg);
     }
   }
   @keyframes orbit-reverse {
     to {
-      rotate: -360deg;
-    }
-  }
-  @keyframes packet {
-    0% {
-      left: var(--x);
-      top: var(--y);
-      opacity: 0;
-    }
-    15% {
-      opacity: 1;
-    }
-    80% {
-      opacity: 1;
-    }
-    100% {
-      left: 50%;
-      top: 50%;
-      opacity: 0;
+      transform: rotate(-360deg);
     }
   }
   @keyframes ping-soft {
     0% {
       opacity: 0.9;
-      scale: 0.92;
+      transform: scale(0.92);
     }
     100% {
       opacity: 0;
-      scale: 1.25;
+      transform: scale(1.25);
     }
   }
 }
@@ -732,6 +708,45 @@
 @utility defer-render {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+
+/*
+ * "Live" status dot. Same look as the design's box-shadow pulse (a ring that
+ * grows from 7px to 23px while fading from 55% opacity, 1.7s, linear), drawn
+ * with a scaled pseudo-element so it is GPU-composited instead of repainting
+ * its surroundings 60 times a second.
+ */
+@utility pulse-dot {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: var(--color-pos);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: pulse-dot 1.7s linear infinite;
+  }
+}
+@keyframes pulse-dot {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(3.3);
+    opacity: 0;
+  }
+}
+
+/*
+ * Floating hero cards keep their own GPU layer for their whole life, so the
+ * hand-off from pop-in to the endless drift never re-rasterises them.
+ */
+@utility float-layer {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 /* Pause marquee/orbit while the pointer or keyboard focus is inside. */

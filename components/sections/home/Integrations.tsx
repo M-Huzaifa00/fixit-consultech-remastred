@@ -1,5 +1,4 @@
 import { Check } from "lucide-react";
-import type { CSSProperties } from "react";
 import { integrationNodes } from "@/data/home";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Container } from "@/components/ui/Container";
@@ -7,16 +6,13 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
+import { OrbitPackets } from "./OrbitPackets";
 
 const tileTone = {
   ledger: "bg-sky-50 text-brand-700",
   ops: "bg-pos-50 text-pos-700",
 } as const;
 
-const packetTone = {
-  ledger: "bg-brand",
-  ops: "bg-pos",
-} as const;
 
 /** Desktop: FixIT hub with tools orbiting it and data packets flowing in. Pauses on hover. */
 function Orbit() {
@@ -27,7 +23,7 @@ function Orbit() {
       className="pause-on-hover hidden min-w-0 flex-[1.3_1_560px] flex-col items-center gap-3.5 md:flex"
     >
       <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-navy px-3.5 py-1.75 text-12 font-semibold text-white">
-        <span aria-hidden="true" className="size-1.75 animate-pulse-ring rounded-full bg-mint" />
+        <span aria-hidden="true" className="pulse-dot size-1.75 rounded-full bg-mint" />
         Bank feeds synced · 2 min ago
       </div>
 
@@ -51,21 +47,7 @@ function Orbit() {
               />
             ))}
           </svg>
-          {integrationNodes.map((node, i) => (
-            <span
-              key={`packet-${node.name}`}
-              className={cn("absolute -m-1 size-2 animate-packet rounded-full opacity-0 shadow-packet", packetTone[node.kind])}
-              style={
-                {
-                  left: "50%",
-                  top: "50%",
-                  "--x": `${node.x}%`,
-                  "--y": `${node.y}%`,
-                  animationDelay: `${i * 560}ms`,
-                } as CSSProperties
-              }
-            />
-          ))}
+          <OrbitPackets nodes={integrationNodes} />
           {integrationNodes.map((node) => (
             <div
               key={node.name}

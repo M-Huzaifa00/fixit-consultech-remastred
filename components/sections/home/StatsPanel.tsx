@@ -71,7 +71,7 @@ export function StatsPanel() {
         <div className="relative grid grid-cols-1 items-center gap-[clamp(1.5rem,3.5vw,3rem)] p-[clamp(1.75rem,4vw,3.5rem)] split:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)]">
           <div className="flex flex-col gap-4">
             <span className="inline-flex items-center gap-2 self-start rounded-full border border-white/22 bg-navy/28 px-3 py-1.25 text-12 font-semibold uppercase tracking-wide">
-              <span aria-hidden="true" className="size-1.75 animate-pulse-ring rounded-full bg-mint" />
+              <span aria-hidden="true" className="pulse-dot size-1.75 rounded-full bg-mint" />
               {stats.badge}
             </span>
             <h2
